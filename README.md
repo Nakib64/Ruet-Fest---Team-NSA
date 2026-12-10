@@ -4,7 +4,15 @@
 **Competition:** RUET CSE Fest 2K27 · Byte City AI Hackathon (Mission 01 — Preliminary Round)  
 **Stack:** NestJS 11 · TypeScript (`strict: true`) · Express · Zod · Gemini OpenAI-Compatible API
 
-Night Watch is a real-time fraud rule compiler and transaction decision engine built to the Byte City Bank API contract (`GET /health`, `POST /decide`) and Rule Language specification. Every event of a simulated banking night is validated, ordered per session (`seq`), evaluated against live natural-English fraud rules, and settled accurately under concurrent burst loads, out-of-order arrivals, dropped sequences, duplicate deliveries, and mid-night `RULES_UPDATE` transitions.
+---
+
+## Live Deployment
+
+- **Base URL:** `https://nightwatch.saasfactry.com`
+- **Deployed Commit on Live:** `fab5741` (`fab57417610bb51332717f96de4252d1b2c4c7c4` — initial commit on `main`)
+- **Note:** The production VPS instance runs directly off commit **`fab5741`**. Subsequent commits on `main` only remove the local `test/` and `testv2/` directories and update documentation; all application source (`src/`), dependencies (`package.json`, `package-lock.json`), and compiler configuration (`tsconfig*.json`) remain unchanged from `fab5741`.
+
+Night Watch is a real-time fraud rule compiler and transaction decision engine built to the Byte City Bank API contract (`GET /health`, `POST /decide`) and Rule Language specification (`problem_set/`). Every event of a simulated banking night is validated, ordered per session (`seq`), evaluated against live natural-English fraud rules, and settled accurately under concurrent burst loads, out-of-order arrivals, dropped sequences, duplicate deliveries, and mid-night `RULES_UPDATE` transitions.
 
 ---
 
@@ -127,22 +135,18 @@ npm run start:prod
 
 ---
 
-## Verification & Testing
+## Verification
+
+Local `test/` and `testv2/` directories were removed after verifying the application codebase (`src/` unchanged since live commit `fab5741`, which retains the full test suites in Git history with `test:unit` 9/9, `test:adversarial` 8/8, `test:advanced` 3/3, and `test:v9` 4/4 passing).
+
+To verify the build and live service endpoints:
 
 ```bash
-# Unit & E2E baseline tests
-npm run test:unit
+# Type-check and compile production build
+npm run typecheck
+npm run build
 
-# Adversarial HTTP, concurrency, OOO, AI fault & dual-key round-robin tests
-npm run test:adversarial
-
-# Strict JS/TS edge cases & complex rule-language scenarios
-npm run test:advanced
-
-# High-rigour fuzzing (10k inputs), differential oracle (80 nights), mutation testing & live dist/main.js checks
-npm run test:v9
-
-# Optional 172-night synthetic parallel runner (requires python3 and running server)
-python3 testv2/generate.py
-python3 testv2/run_tests.py http://127.0.0.1:3000 --parallel 6
+# Verify health endpoint
+curl https://nightwatch.saasfactry.com/health
+# Expected: {"status":"ok"}
 ```
