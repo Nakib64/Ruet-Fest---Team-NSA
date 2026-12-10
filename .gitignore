@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+coverage/
+*.log
+.tsbuildinfo
+testv2/cases/
+testv2/report*.json
+judge_cases/
+AGENJTS.md
